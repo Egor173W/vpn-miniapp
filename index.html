@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>VPN</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="app">
+
+    <!-- ===== TAB: HOME ===== -->
+    <section class="tab active" id="tab-home">
+      <header class="header">
+        <div class="logo">🛡️</div>
+        <div class="header-txt">
+          <h1 id="greeting">VPN</h1>
+          <p class="sub" id="subtitle">Безопасный интернет</p>
+        </div>
+        <button class="icon-btn" id="refreshBtn" title="Обновить">🔄</button>
+      </header>
+
+      <!-- Status card -->
+      <section class="card status">
+        <div class="status-row">
+          <span class="badge" id="statusBadge">⏳ Загрузка</span>
+          <span id="statusText">Проверяем подписку...</span>
+        </div>
+        <div class="progress"><div class="progress-bar" id="trafficBar" style="width:0%"></div></div>
+        <div class="status-meta">
+          <span id="trafficLabel">Трафик — / —</span>
+          <span id="expireLabel">—</span>
+        </div>
+        <div class="status-detail" id="statusDetail"></div>
+      </section>
+
+      <!-- Quick actions -->
+      <section class="block">
+        <h2 class="block-title">Быстрые действия</h2>
+        <div class="grid2">
+          <button class="action" data-tab="tab-tariffs"><span class="a-ico">📦</span>Тарифы</button>
+          <button class="action" data-tab="tab-referral"><span class="a-ico">🎁</span>Рефералы</button>
+          <button class="action" data-tab="tab-howto"><span class="a-ico">📱</span>Как подключить</button>
+          <button class="action" data-tab="tab-profile"><span class="a-ico">👤</span>Профиль</button>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section class="block">
+        <h2 class="block-title">Почему мы</h2>
+        <div class="feat">
+          <div class="feat-item"><span>⚡️</span><div><b>Высокая скорость</b><p>Серверы в 10+ странах</p></div></div>
+          <div class="feat-item"><span>🔒</span><div><b>Безопасность</b><p>Шифрование Reality / Hysteria2</p></div></div>
+          <div class="feat-item"><span>📱</span><div><b>Все устройства</b><p>Android, iOS, Windows, macOS</p></div></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===== TAB: TARIFFS ===== -->
+    <section class="tab" id="tab-tariffs">
+      <header class="page-head">
+        <button class="back" data-tab="tab-home">←</button>
+        <h2>📦 Тарифы</h2>
+      </header>
+      <div id="tariffs" class="cards">
+        <div class="loading">Загрузка тарифов...</div>
+      </div>
+    </section>
+
+    <!-- ===== TAB: REFERRAL ===== -->
+    <section class="tab" id="tab-referral">
+      <header class="page-head">
+        <button class="back" data-tab="tab-home">←</button>
+        <h2>🎁 Рефералы</h2>
+      </header>
+      <section class="card ref-card">
+        <div class="ref-stats">
+          <div class="ref-stat"><b id="refCount">0</b><span>Приглашено</span></div>
+          <div class="ref-stat"><b id="refActive">0</b><span>Активных</span></div>
+          <div class="ref-stat"><b id="refBalance">0₽</b><span>Баланс</span></div>
+        </div>
+        <p class="ref-desc">Приглашайте друзей и получайте бонусы за их покупки!</p>
+        <div class="ref-link">
+          <code id="refLink">Загрузка...</code>
+          <button class="btn sm" id="copyRef">📋</button>
+        </div>
+        <button class="btn full" id="openRefBot">🎁 Открыть рефералы в боте</button>
+      </section>
+    </section>
+
+    <!-- ===== TAB: HOWTO ===== -->
+    <section class="tab" id="tab-howto">
+      <header class="page-head">
+        <button class="back" data-tab="tab-home">←</button>
+        <h2>📱 Как подключить</h2>
+      </header>
+      <section class="card">
+        <div class="step"><span class="step-n">1</span><div><b>Выберите тариф</b><p>Оплатите подписку в боте</p></div></div>
+        <div class="step"><span class="step-n">2</span><div><b>Скачайте приложение</b><p>V2rayN, v2rayNG, Streisand и др.</p></div></div>
+        <div class="step"><span class="step-n">3</span><div><b>Импортируйте ключ</b><p>Скопируйте ссылку из бота и вставьте в приложение</p></div></div>
+        <div class="step"><span class="step-n">4</span><div><b>Подключитесь</b><p>Нажмите «Подключить» — готово!</p></div></div>
+      </section>
+      <button class="btn full" id="openHowtoBot">📖 Подробная инструкция</button>
+    </section>
+
+    <!-- ===== TAB: PROFILE ===== -->
+    <section class="tab" id="tab-profile">
+      <header class="page-head">
+        <button class="back" data-tab="tab-home">←</button>
+        <h2>👤 Профиль</h2>
+      </header>
+      <section class="card profile">
+        <div class="avatar" id="avatar">👤</div>
+        <div class="p-name" id="pName">—</div>
+        <div class="p-id" id="pId">ID: —</div>
+        <div class="p-row"><span>Баланс</span><b id="pBalance">0₽</b></div>
+        <div class="p-row"><span>Реф. счёт</span><b id="pRefBalance">0₽</b></div>
+        <div class="p-row"><span>Статус</span><b id="pStatus">—</b></div>
+      </section>
+      <button class="btn full" id="openProfileBot">⚙️ Управление в боте</button>
+    </section>
+
+    <!-- Bottom nav -->
+    <nav class="nav">
+      <button class="nav-btn active" data-tab="tab-home"><span>🏠</span>Главная</button>
+      <button class="nav-btn" data-tab="tab-tariffs"><span>📦</span>Тарифы</button>
+      <button class="nav-btn" data-tab="tab-referral"><span>🎁</span>Рефералы</button>
+      <button class="nav-btn" data-tab="tab-profile"><span>👤</span>Профиль</button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
